@@ -4,9 +4,12 @@ Código que usan varias features. No contiene lógica de ninguna historia en par
 
 | Archivo | Contenido |
 |---|---|
-| `config/app_config.dart` | `AppConfig.fromEnvironment()`: URL de la API desde `--dart-define=API_BASE_URL` o el backend local por defecto |
+| `config/app_config.dart` | `AppConfig.fromEnvironment()`: ambiente, URL de la API y llave de API desde `--dart-define-from-file=config/env/<ambiente>.json` (o el backend local por defecto) |
+| `config/app_environment.dart` | `AppEnvironment` (`develop`, `test`, `prod`) |
+| `logging/app_logger.dart` | `AppLogger`: logs solo en debug y `redact` para cabeceras sensibles |
 | `errors/api_exception.dart` | `ApiException` (`code`, `message`, `fields`, `statusCode`) y `ApiErrorCode` (códigos del backend + `NETWORK_ERROR`, `UNKNOWN_ERROR`) |
-| `network/dio_factory.dart` | `createDio(config)` y `guardApiCall`, que traduce `DioException` → `ApiException` |
+| `network/dio_factory.dart` | `createDio(config)` (envía `X-Api-Key` si el ambiente la define) y `guardApiCall`, que traduce `DioException` → `ApiException` |
+| `network/logging_interceptor.dart` | `LoggingInterceptor`: registra método, URL y código HTTP solo en debug; oculta cabeceras sensibles y no registra cuerpos |
 | `platform/share_service.dart` | `ShareService` (contrato) y `SystemShareService`: portapapeles (`Clipboard`) y hoja de compartir del sistema (`share_plus`) |
 | `presentation/view_model.dart` | `ViewModel` (base de todos los ViewModels) y `FormStateMixin` (errores por campo, error general, envío) |
 | `presentation/theme/` | Tokens de la guía visual: `app_colors.dart` (paleta, `AppColors`, sombras), `app_tokens.dart` (espaciado, radios, tamaños, vidrio, movimiento), `macro_style.dart`, `app_text.dart`, `theme_context.dart`. Ver la guía en `lib/app/README.md` |

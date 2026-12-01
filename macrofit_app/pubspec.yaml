@@ -3,7 +3,7 @@ description: "MacroFit: registro nutricional por foto y rutinas de entrenamiento
 publish_to: 'none'
 
 # versión semántica + número de build (versionCode en Android, CFBundleVersion en iOS).
-version: 0.1.0+1
+version: 6.7.10
 
 environment:
   sdk: ^3.13.4
