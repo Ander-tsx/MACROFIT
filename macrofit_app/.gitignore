@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Ambientes (docs/firma_y_empaquetado.md): los reales no se versionan, solo las plantillas
+/config/env/*.json
+!/config/env/*.example.json
+# Símbolos de depuración de builds ofuscados
+/build-symbols/
